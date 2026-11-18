@@ -15,7 +15,7 @@ actually in, and asks when it cannot.
 
 | Path | What it does |
 |---|---|
-| `skills/vibe-coding-workflow/` | The seven stages, their owners and exit conditions |
+| `skills/vibe-coding-workflow/` | Core: stages, stage detection, global rules. Per-stage detail in `references/`, loaded only for the active stage |
 | `skills/guided-e2e-testing/` | One step at a time, verified against the system between steps |
 | `agents/code-reviewer.md` | Read-only review; learns the project's conventions before judging |
 | `agents/group-committer.md` | Groups dirty trees into commits; shows a plan, waits for "proceed" |
