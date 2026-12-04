@@ -57,6 +57,9 @@ name, description its last commit date and its state from the table. A branch no
 types it under "Other" — run the same existence and state check before using it. Nothing picked:
 ask again.
 
+**Only one candidate:** skip the Targets question (a menu needs two choices). Name the target and
+its state in the How question instead: "How should <branch> land on <target>?"
+
 Wait for both answers. No AskUserQuestion tool: ask the same in plain text. Picking "Direct push"
 with named targets is the explicit approval a direct push to a protected branch needs — for those
 targets, this push only.
