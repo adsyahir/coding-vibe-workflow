@@ -1,8 +1,9 @@
 # Vibe staff
 
-Copy to `vibe-staff.md` in your user config dir (`~/.claude/`) to put your own agents on each stage.
-One line per role: `- **role:** agent-name`. Leave a role out, or name an agent that is not
-installed, and the plugin's default takes it. A project's `.claude/vibe-profile.md` `Staff` section
+Optional. The plugin's bundled team already fills every role. Copy to `vibe-staff.md` in your user
+config dir (`~/.claude/`) only to put a different agent on a role. One line per role:
+`- **role:** agent-name`. Leave a role out, or name an agent that is not installed, and the bundled
+team member takes it. A project's `.claude/vibe-profile.md` `Staff` section
 overrides this file.
 
 - **reproducer:**             <!-- stage 0: reproduce the bug, failing test, no fix -->

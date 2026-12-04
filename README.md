@@ -17,7 +17,9 @@ actually in, and asks when it cannot.
 |---|---|
 | `skills/vibe-coding-workflow/` | Core: stages, stage detection, global rules. Per-stage detail in `references/`, loaded only for the active stage |
 | `skills/guided-e2e-testing/` | One step at a time, verified against the system between steps |
-| `agents/code-reviewer.md` | Read-only review; learns the project's conventions before judging |
+| `agents/` — the team | 16 named agents, the default staff for every stage (table below) |
+| `hooks/routing.md` | Which job goes to which agent; loaded on every session start, so work routes to the team even outside the workflow |
+| `agents/code-reviewer.md` | Generic read-only reviewer; fallback when the team reviewer is unavailable |
 | `agents/group-committer.md` | Groups dirty trees into commits; shows a plan, waits for "proceed" |
 | `templates/vibe-profile.md` | Per-project facts the skills read instead of guessing |
 | `templates/vibe-staff.md` | Role-to-agent map, copied to your user config dir |
@@ -45,12 +47,38 @@ for; a **stale** one gets followed silently, so leave a line out rather than lea
 
 Feature notes live in `.claude/features/<branch>.md` — one branch, one file, written as you go.
 
-## Your own staff per stage
+## The team
 
-Each stage names a **role** (reviewer, backend-implementer, ticket-writer…). Map roles to your own
-agents in `vibe-staff.md` in your user config dir (`~/.claude/`), or per project in the profile's
-`Staff` section. `templates/vibe-staff.md` lists every role. An agent that is not installed falls
-back to the plugin's default, so the plugin still works on a machine without your agents.
+Installing the plugin installs the team — no agent setup on a new machine. Each is called as
+`vibe-workflow:<name>`.
+
+| Agent | Role | Stage |
+|---|---|---|
+| `aina-business-analyst` | spec from a vague request | 1 |
+| `farid-technical-architect` | structure and trade-offs | 1 |
+| `lina-ui-ux-designer` | screens and flows | 1 |
+| `kai-backend-dev` | backend implementation | 2 |
+| `zara-frontend-dev` | frontend implementation | 2 |
+| `mei-qa-tester` | reproduce bugs, E2E, lock-in tests | 0, 3, 3b |
+| `daniel-code-reviewer` | whole-branch review | 4 |
+| `amir-security` | security review on sensitive diffs | 4 |
+| `nadia-tech-writer` | docs | 5 |
+| `group-committer` | grouped commits | 6 |
+| `omar-devops` | CI, deploy runbook and deploy | 7, 8 |
+| `nura-ticket-writer` | ticket in the project's tracker | 9 |
+| `hana-ceo`, `ravi-project-manager`, `siti-finance` | business call, status and task breakdown, money logic | outside the stages |
+| `din-personal-assistant`, `faiz-video-editor` | browsing, email, files; videos | outside the stages |
+
+Outside the workflow, `hooks/routing.md` (loaded by a SessionStart hook) hands matching jobs to the
+team on its own — "review this" goes to Daniel, "deploy" to Omar — and keeps questions and small
+edits in the main session. Edit that file to change the routing.
+
+## Swapping in your own staff
+
+Each stage names a **role** (reviewer, backend-implementer, ticket-writer…), filled by the team above
+by default. To put a different agent on a role, map it in `vibe-staff.md` in your user config dir
+(`~/.claude/`), or per project in the profile's `Staff` section. `templates/vibe-staff.md` lists every
+role. An agent that is not installed falls through to the team, then to a generic fallback.
 
 ## Overriding an agent per project
 

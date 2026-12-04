@@ -1,6 +1,8 @@
 {
   "name": "vibe-workflow",
-  "description": "Staged feature workflow: plan, implement, end-to-end test, review, commit, push, ticket. Language and framework agnostic; project facts come from a per-repo profile.",
-  "version": "1.2.0",
-  "author": { "name": "Adam" }
+  "description": "Staged feature workflow with a bundled agent team: plan, implement, end-to-end test, review, docs, commit, push, deploy, ticket. Language and framework agnostic; project facts come from a per-repo profile.",
+  "version": "1.3.0",
+  "author": {
+    "name": "Adam"
+  }
 }

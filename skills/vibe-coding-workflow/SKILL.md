@@ -27,27 +27,31 @@ Resolve a role to an agent, first match wins:
 
 1. `Staff` section of `.claude/vibe-profile.md` (this project)
 2. `vibe-staff.md` in the user config dir (`$CLAUDE_CONFIG_DIR`, else `~/.claude/`)
-3. the default below
+3. the plugin's bundled team — the Default column below (`vibe-workflow:<agent>`)
+4. the Fallback column, when the bundled agent is not available either
 
 Use a mapped agent only if it appears in your available agent list; otherwise fall to the next source.
 Resolve a role when its stage starts, not up front. Always pass `model:` — it overrides the agent's
 pinned model, so the stage's model choice holds whoever fills the role.
 
-| Role | When | Model | Default |
-|---|---|---|---|
-| reproducer | stage 0 | sonnet | this session |
-| analyst | stage 1, request vague | opus | this session (brainstorming) |
-| architect | stage 1, new boundary / structure | opus | this session |
-| designer | stage 1, a screen or flow changes | opus | this session |
-| backend-implementer | stage 2, server-side task | by task tier | SDD's implementer |
-| frontend-implementer | stage 2, UI task | by task tier | SDD's implementer |
-| e2e-tester | stage 3: automated run if the human picks it, else writes the steps; stage 3b: lock-in tests | sonnet | this session (3b: a `sonnet` subagent) |
-| reviewer | stage 4 | opus | `vibe-workflow:code-reviewer` |
-| security | stage 4, diff touches auth, money, secrets or user data | opus | skip — reviewer covers it |
-| docs-writer | stage 5, if the human says yes | sonnet | this session |
-| committer | stage 6 | sonnet | `vibe-workflow:group-committer` |
-| devops | stage 7 CI fails; stage 8 runbook, and deploys if the human picks it | sonnet | this session |
-| ticket-writer | stage 9 | haiku | this session with the tracker's skill |
+| Role | When | Model | Default (bundled) | Fallback |
+|---|---|---|---|---|
+| reproducer | stage 0 | sonnet | `mei-qa-tester` | this session |
+| analyst | stage 1, request vague | opus | `aina-business-analyst` | this session (brainstorming) |
+| architect | stage 1, new boundary / structure | opus | `farid-technical-architect` | this session |
+| designer | stage 1, a screen or flow changes | opus | `lina-ui-ux-designer` | this session |
+| backend-implementer | stage 2, server-side task | by task tier | `kai-backend-dev` | SDD's implementer |
+| frontend-implementer | stage 2, UI task | by task tier | `zara-frontend-dev` | SDD's implementer |
+| e2e-tester | stage 3: automated run if the human picks it, else writes the steps; stage 3b: lock-in tests | sonnet | `mei-qa-tester` | this session (3b: a `sonnet` subagent) |
+| reviewer | stage 4 | opus | `daniel-code-reviewer` | `code-reviewer` |
+| security | stage 4, diff touches auth, money, secrets or user data | opus | `amir-security` | skip — reviewer covers it |
+| docs-writer | stage 5, if the human says yes | sonnet | `nadia-tech-writer` | this session |
+| committer | stage 6 | sonnet | `group-committer` | — |
+| devops | stage 7 CI fails; stage 8 runbook, and deploys if the human picks it | sonnet | `omar-devops` | this session |
+| ticket-writer | stage 9 | haiku | `nura-ticket-writer` | this session with the tracker's skill |
+
+Bundled names carry the plugin prefix when dispatched: `vibe-workflow:kai-backend-dev`. A name in a
+staff file may be written with or without it.
 
 Name who is taking a stage in one line ("Daniel is reviewing"). The staff agent replaces only the
 doer; the stage's exit condition, scope lock and human gate still apply.
