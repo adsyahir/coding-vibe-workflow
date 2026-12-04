@@ -5,18 +5,52 @@ description: Use when starting a feature, fixing a reported bug, picking up a br
 
 # Vibe Coding Workflow
 
-Seven stages, each with an owner and an exit condition, so no stage silently absorbs another's job.
+Nine stages, each with an owner and an exit condition, so no stage silently absorbs another's job.
 
 ```
-0 BUGFIX     diagnose first   → failing line + why       references/bugfix.md
-1 PLAN       strong model     → written plan             references/plan-implement.md
-2 IMPLEMENT  SDD subagents    → code + tests green       references/plan-implement.md
-3 E2E        the human        → real flow verified       references/e2e.md
-4 REVIEW     opus reviewer    → findings resolved        references/review.md
-5 COMMIT     group-committer  → grouped commits approved references/ship.md
-6 PUSH       you + human      → branch pushed, PR open   references/ship.md
-7 TICKET     tracker skill    → ticket logged (ask first) references/ship.md
+0 BUGFIX     reproducer          → failing line + why        references/bugfix.md
+1 PLAN       analyst / architect / designer → written plan  references/plan-implement.md
+2 IMPLEMENT  backend / frontend implementer (SDD) → green   references/plan-implement.md
+3 E2E        ask: human or e2e-tester → real flow verified  references/e2e.md
+3b LOCK-IN   e2e-tester          → tests for confirmed flow   references/e2e.md
+4 REVIEW     reviewer (+ security) → findings resolved      references/review.md
+5 DOCS       ask, then docs-writer → docs updated or skipped references/docs.md
+6 COMMIT     committer           → grouped commits approved  references/ship.md
+7 PUSH       you + human (devops on CI failure) → PR open    references/ship.md
+8 DEPLOY     ask, devops runbook → deployed or skipped       references/deploy.md
+9 TICKET     ticket-writer       → ticket logged (ask first) references/ship.md
 ```
+
+## Staff — who fills each role
+
+Resolve a role to an agent, first match wins:
+
+1. `Staff` section of `.claude/vibe-profile.md` (this project)
+2. `vibe-staff.md` in the user config dir (`$CLAUDE_CONFIG_DIR`, else `~/.claude/`)
+3. the default below
+
+Use a mapped agent only if it appears in your available agent list; otherwise fall to the next source.
+Resolve a role when its stage starts, not up front. Always pass `model:` — it overrides the agent's
+pinned model, so the stage's model choice holds whoever fills the role.
+
+| Role | When | Model | Default |
+|---|---|---|---|
+| reproducer | stage 0 | sonnet | this session |
+| analyst | stage 1, request vague | opus | this session (brainstorming) |
+| architect | stage 1, new boundary / structure | opus | this session |
+| designer | stage 1, a screen or flow changes | opus | this session |
+| backend-implementer | stage 2, server-side task | by task tier | SDD's implementer |
+| frontend-implementer | stage 2, UI task | by task tier | SDD's implementer |
+| e2e-tester | stage 3: automated run if the human picks it, else writes the steps; stage 3b: lock-in tests | sonnet | this session (3b: a `sonnet` subagent) |
+| reviewer | stage 4 | opus | `vibe-workflow:code-reviewer` |
+| security | stage 4, diff touches auth, money, secrets or user data | opus | skip — reviewer covers it |
+| docs-writer | stage 5, if the human says yes | sonnet | this session |
+| committer | stage 6 | sonnet | `vibe-workflow:group-committer` |
+| devops | stage 7 CI fails; stage 8 runbook, and deploys if the human picks it | sonnet | this session |
+| ticket-writer | stage 9 | haiku | this session with the tracker's skill |
+
+Name who is taking a stage in one line ("Daniel is reviewing"). The staff agent replaces only the
+doer; the stage's exit condition, scope lock and human gate still apply.
 
 **Load only the reference for the stage you are in**, when you enter it. Do not read the others.
 Answering "what's next" needs only this file.
@@ -42,10 +76,13 @@ not stall other work.
 | No plan file, or the plan is a conversation | 1 |
 | Plan exists, tests red or unwritten | 2 |
 | Tests green, never exercised for real | 3 |
-| Flow verified, nobody has read the diff | 4 |
-| Review clean, `git status` dirty | 5 |
-| Committed, not pushed | 6 |
-| Pushed, PRs open, no ticket | 7 — ask, do not create |
+| Flow verified, `draft` tasks or E2E bugs have no tests | 3b |
+| Flow verified and tests locked in, nobody has read the diff | 4 |
+| Review clean, docs not asked about | 5 — ask, do not write |
+| Docs done or skipped, `git status` dirty | 6 |
+| Committed, not pushed | 7 |
+| Pushed, deploy not asked about | 8 — ask, do not deploy |
+| Deployed or skipped, no ticket | 9 — ask, do not create |
 
 When the human asks "what's next": name the stage, then its next single action.
 
@@ -60,7 +97,12 @@ When the human asks "what's next": name the stage, then its next single action.
 - **Feature file** `.claude/features/<branch>.md` is the branch's memory: plan, decisions,
   deviations, E2E bug log, resolution. Update as you go, not at the end.
 - **All code execution goes through superpowers:subagent-driven-development**, with `model:` passed
-  explicitly on every dispatch. Implementer commits stay local; nothing is pushed before stage 6.
-- **Ticket stage never runs unasked.** Approval of stage 6 is not approval of stage 7.
+  explicitly on every dispatch. Implementer commits stay local; nothing is pushed before stage 7.
+- **Ticket stage never runs unasked.** Stage 9 opens with a skip/create menu. Approval of stage 8 is not approval of stage 9.
+- **Deploy never runs unasked.** Stage 8 opens with a skip / I deploy / devops deploys menu; production needs its own explicit pick every time.
+- **Docs stage never runs unasked.** Stage 5 opens with a skip/write menu; skip goes straight to stage 6.
 - **Reproduce before fixing.** Displayed error text is rarely the real error.
 - **Green suite ≠ working feature.** Never skip stage 3 because tests pass.
+- **Test settled logic first, draft shape last.** `settled` tasks: TDD in stage 2. `draft` tasks:
+  tests in stage 3b, after the human confirms the flow. Every E2E bug gets a regression test.
+- **Stage 3 starts with a question:** the human tests, or the e2e-tester automates. Ask every time.

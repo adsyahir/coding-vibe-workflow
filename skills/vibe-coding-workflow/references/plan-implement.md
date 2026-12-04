@@ -5,16 +5,27 @@
 Shape unsettled: **superpowers:brainstorming**, then **superpowers:writing-plans**. Shape already
 clear from the human's request: skip brainstorming, go straight to writing-plans.
 
+Staffed roles feed the plan; you still write it. Dispatch only those that apply, each writing to a
+file you pass as a path:
+- **analyst** — request vague: spec with acceptance criteria and edge cases.
+- **architect** — new module, service, table or cross-module boundary: where it lives, trade-offs.
+- **designer** — a screen or flow changes: layout, states, copy.
+
+Tag each task `backend` or `frontend` so stage 2 picks the implementer without re-deciding.
+
 Write the plan so stage 2 runs cheap:
-- Mark which tasks need TDD — the SDD implementer prompt follows TDD when the task says so, so
-  subagents never load the TDD skill separately.
+- Tag each task `settled` or `draft`. `settled` — behaviour is fixed (money, permissions,
+  calculations, a bugfix): TDD, test first; the SDD implementer prompt follows TDD when the task says
+  so, so subagents never load the TDD skill separately. `draft` — shape may still change (screens,
+  flow, fields, response shape): no new tests now; stage 3b writes them once the human confirms the
+  flow. Unsure: ask the human, or default to `draft`.
 - Tag each task's tier: `cheap` (1–2 files, complete spec, or plan contains the full code),
   `standard` (multi-file integration, debugging), `capable` (design judgment). Stage 2 dispatches by
   the tag instead of re-deciding.
 - Group repeated same-shape edits (same fix across files) into one task.
 
 **Exit:** written plan in `.claude/features/<branch>.md` naming files to touch, risks, and per-task
-tiers. No code yet.
+tiers and `settled`/`draft` tags. No code yet.
 
 ## Stage 2 — Implement: always superpowers:subagent-driven-development
 
@@ -35,6 +46,10 @@ An omitted model inherits the session model (usually opus) and silently defeats 
 | Scoped re-review of a small fix | `haiku` or `sonnet` |
 | Fix round 4–5 escalation | one tier above the stuck implementer |
 
+**Who implements.** Dispatch each task to the **backend-implementer** or **frontend-implementer**
+(by the task's tag) as `subagent_type`, with SDD's implementer brief as the prompt and the tier's
+model above. Unstaffed role: SDD's default implementer. Per-task reviewers stay SDD's.
+
 ### Token discipline
 
 - **Files, not pastes.** Use SDD's `scripts/task-brief` and `scripts/review-package`; pass paths.
@@ -51,14 +66,16 @@ An omitted model inherits the session model (usually opus) and silently defeats 
 ### Overrides to SDD (state them when you deviate)
 
 - **Commits stay local.** Implementers commit per task as SDD requires (its review packages and
-  ledger depend on commits). Brief them: never push, never amend, feature branch only. Stage 5
+  ledger depend on commits). Brief them: never push, never amend, feature branch only. Stage 6
   decides whether to keep or regroup these commits.
 - **Skip SDD's final whole-branch review** (`references/final-review.md`). Stage 4 replaces it, on
   opus. After the last task: collect the ledger's `Ruling:` lines into your message, keep the
   workspace (stage 4 reads parked findings from the ledger), and stop.
-- **Do not run finishing-a-development-branch** from SDD — that is stage 6.
+- **Do not run finishing-a-development-branch** from SDD — that is stage 7.
 - **Stop at the stage boundary.** SDD's "never pause between tasks" applies within stage 2 only.
   Its four stop conditions still apply.
+
+`draft` tasks add no new tests but must keep the existing suite green.
 
 **Exit:** suite green *and you ran it* — paste the output (**superpowers:verification-before-completion**).
 Feature file updated with decisions, deviations, anything skipped.

@@ -3,7 +3,7 @@
 A staged feature workflow for Claude Code, with a human gate at every stage boundary.
 
 ```
-1 PLAN → 2 IMPLEMENT → 3 E2E → 4 REVIEW → 5 COMMIT → 6 PUSH → 7 TICKET
+1 PLAN → 2 IMPLEMENT → 3 E2E → 4 REVIEW → 5 DOCS → 6 COMMIT → 7 PUSH → 8 DEPLOY → 9 TICKET
 ```
 
 **Nothing in here is tied to a language or framework.** The skills hold the *process*; each project
@@ -20,6 +20,7 @@ actually in, and asks when it cannot.
 | `agents/code-reviewer.md` | Read-only review; learns the project's conventions before judging |
 | `agents/group-committer.md` | Groups dirty trees into commits; shows a plan, waits for "proceed" |
 | `templates/vibe-profile.md` | Per-project facts the skills read instead of guessing |
+| `templates/vibe-staff.md` | Role-to-agent map, copied to your user config dir |
 
 ## Install
 
@@ -44,10 +45,19 @@ for; a **stale** one gets followed silently, so leave a line out rather than lea
 
 Feature notes live in `.claude/features/<branch>.md` — one branch, one file, written as you go.
 
+## Your own staff per stage
+
+Each stage names a **role** (reviewer, backend-implementer, ticket-writer…). Map roles to your own
+agents in `vibe-staff.md` in your user config dir (`~/.claude/`), or per project in the profile's
+`Staff` section. `templates/vibe-staff.md` lists every role. An agent that is not installed falls
+back to the plugin's default, so the plugin still works on a machine without your agents.
+
 ## Overriding an agent per project
 
-A project can keep its own `.claude/agents/code-reviewer.md` with stack-specific rules; the project
-definition wins over the plugin's. Use that for anything too local to generalise — a framework's
+A project can keep its own `.claude/agents/code-reviewer.md` with stack-specific rules. When the
+reviewer role is staffed, the staffed reviewer still reviews and reads that file as its rubric, with
+the project's rules ranked above its own. When it is not, the project definition wins over the
+plugin's. Use that for anything too local to generalise — a framework's
 layering rules, a house ORM convention — and let the plugin carry the rest.
 
 ## Dependencies

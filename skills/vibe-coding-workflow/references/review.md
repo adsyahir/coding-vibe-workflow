@@ -2,19 +2,28 @@
 
 This is the only whole-branch review (SDD's final review is skipped), so it runs on **opus**.
 
-**Project reviewer wins.** If `.claude/agents/code-reviewer.md` exists, use it — it overrides the
-plugin's by name. Otherwise use `vibe-workflow:code-reviewer` (pinned to opus). Dispatch with
-`model: opus` either way, so a project reviewer without a model line does not fall to the session
-default.
+**Who reviews.** The staffed **reviewer** role reviews, and a project reviewer at
+`.claude/agents/code-reviewer.md` joins as its rubric, not as a replacement: pass its path in the
+review prompt and tell the reviewer its rules outrank the reviewer's general ones (same rank as the
+project's `CLAUDE.md` and review spec). One review, not two.
+
+Reviewer role unstaffed or not installed: the project reviewer runs the review itself, else
+`vibe-workflow:code-reviewer`. Dispatch with `model: opus` every time, so a reviewer without a model
+line does not fall to the session default.
+
+**Security.** If the diff touches auth, permissions, money, secrets or user data and the **security**
+role is staffed, dispatch it in parallel with the reviewer (same inputs, `model: opus`). Merge both
+findings lists before receiving them.
 
 ```bash
-ls .claude/agents/code-reviewer.md 2>/dev/null && echo "project reviewer — use this one"
+ls .claude/agents/code-reviewer.md 2>/dev/null && echo "project reviewer — pass as rubric"
 ```
 
-A project reviewer written as an *extension* (stack deltas only, says to read the plugin's base
-first): follow that — project agents do not inherit automatically.
+A project reviewer written as an *extension* that runs on its own (stack deltas only, says to read
+the plugin's base first): follow that — project agents do not inherit automatically.
 
 **Review prompt includes, as paths not pastes:**
+- the project reviewer file, if any, as rubric
 - the branch diff as one file: SDD's `scripts/review-package PLAN_FILE $(git merge-base <default> HEAD) HEAD`
   plus uncommitted changes if any (`git diff HEAD`)
 - the E2E bug log and the SDD ledger's parked / deferred lines

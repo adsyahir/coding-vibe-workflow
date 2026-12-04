@@ -40,10 +40,27 @@ is followed silently, so leave it out rather than leaving it stale.
 - **Seed / reference data a fresh environment lacks:**
 - **How to introspect live schema or config:**
 
+## Deploy
+
+- **Servers** (one line each: `name · ssh alias · app path · deploy command`, add `· production` where
+  it applies; aliases live in `~/.ssh/config`, never keys or passwords here):
+  - 
+- **Ships from** (target branch, tag, release):
+- **Health check after deploy:**
+- **Rollback:**
+
 ## Review
 
 - **Reviewer agent or command:**
 - **Anything the reviewer should treat as out of scope:**
+
+## Staff
+
+Overrides the user-level `vibe-staff.md` for this project only. Roles: reproducer, analyst,
+architect, designer, backend-implementer, frontend-implementer, e2e-tester, reviewer, security,
+committer, devops, ticket-writer. Leave a role out to use the default.
+
+- **reviewer:**
 
 ## Tracker
 
