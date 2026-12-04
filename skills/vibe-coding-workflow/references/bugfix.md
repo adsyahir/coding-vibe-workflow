@@ -22,4 +22,5 @@ A generic message ("Something went wrong. Please try again.") usually hides a 50
 request. Find which before theorising.
 
 **Exit:** you can state the failing line and why it fails. Then write a one-task plan into the
-feature file (failing line, cause, fix, regression test, tier — usually `cheap`) and go to stage 2.
+feature file (failing line, cause, fix, regression test, tier — usually `cheap`), then run the
+**plan gate** from `references/plan-implement.md` (same menu). Approved: go to stage 2.

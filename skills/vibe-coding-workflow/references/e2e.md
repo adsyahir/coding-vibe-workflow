@@ -51,7 +51,9 @@ Bugs found go to ONE fix subagent (stage 2 rules), then re-dispatch the e2e-test
 steps only. If the tester cannot drive part of the flow (payment sandbox, email inbox, hardware),
 hand those steps to the human via Mode A.
 
-**Exit:** every step passes in the tester's report, and the human has read the report and accepts it.
+**Exit:** every step passes in the tester's report. Show the report in at most 5 lines and go on to
+stage 3b — no approval needed. A failure the fix loop cannot clear after two rounds is a gate: stop
+and ask.
 
 ## Stage 3b — Lock-in tests (after E2E passes, before review)
 

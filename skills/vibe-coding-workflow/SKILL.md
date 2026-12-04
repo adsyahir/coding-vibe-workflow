@@ -62,8 +62,27 @@ Answering "what's next" needs only this file.
 **E2E sits before review** because E2E failures change the diff; review reads the *final* diff with
 the E2E bug log as input. Exception: a one- or two-file bugfix where E2E is a single click.
 
-**The human moves the pipeline.** Never advance a stage on your own authority. Exit conditions are
-observable; "feels done" is not one.
+**Stages run on by themselves; only gates stop.** When a stage meets its exit condition, go
+straight into the next one and say so in one line ("Plan approved — Kai is building"). Do not wait
+for "continue". Exit conditions are observable; "feels done" is not one.
+
+Stop and wait for the human only at a **gate**:
+
+| Gate | Where |
+|---|---|
+| Approve the plan before any code (menu) — feature plans and bugfix plans alike | end of stages 0 and 1 |
+| Who runs E2E (menu); the human walking the flow, if they test | stage 3 |
+| A test or review finding to dispute or defer, or anything outside the agreed scope | stages 3b, 4 |
+| Write docs or skip (menu) | stage 5 |
+| Commit plan ("proceed") | stage 6 |
+| PR or direct push, which branches (menu) | stage 7 |
+| Deploy, which servers (menu) | stage 8 |
+| Ticket or skip (menu) | stage 9 |
+| Any time: a decision only the human can make, money or real users touched, or stuck after the fix loop | — |
+
+Everything else runs without asking: implement into E2E, a passing
+automated E2E run into lock-in tests, lock-in into review, review fixes and their re-review, and the
+fix loops in between. The human can say "stop" or "pause" at any point; then wait.
 
 ## Step 0 — project facts
 
@@ -88,7 +107,7 @@ not stall other work.
 | Pushed, deploy not asked about | 8 — ask, do not deploy |
 | Deployed or skipped, no ticket | 9 — ask, do not create |
 
-When the human asks "what's next": name the stage, then its next single action.
+When the human asks "what's next": name the stage, then its next single action. Not at a gate: do it.
 
 ## Rules that hold across every stage
 

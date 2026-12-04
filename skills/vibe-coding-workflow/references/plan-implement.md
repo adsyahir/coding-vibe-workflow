@@ -25,7 +25,15 @@ Write the plan so stage 2 runs cheap:
 - Group repeated same-shape edits (same fix across files) into one task.
 
 **Exit:** written plan in `.claude/features/<branch>.md` naming files to touch, risks, and per-task
-tiers and `settled`/`draft` tags. No code yet.
+tiers and `settled`/`draft` tags. No code yet. Then the **plan gate** — never start stage 2 without it. Show the plan's summary in at most 10
+lines (tasks, files, risks, `settled`/`draft`) and call **AskUserQuestion**:
+
+- question: "Approve this plan and start building?" · header: "Plan" · multiSelect: false
+- option 1: label "Approve, start building" · description "Go into stage 2 now"
+- option 2: label "Change the plan" · description "Tell me what to change; I revise and ask again"
+
+Wait for the answer. No AskUserQuestion tool: ask the same in plain text. Approved: go straight into
+stage 2.
 
 ## Stage 2 — Implement: always superpowers:subagent-driven-development
 
@@ -78,4 +86,5 @@ model above. Unstaffed role: SDD's default implementer. Per-task reviewers stay 
 `draft` tasks add no new tests but must keep the existing suite green.
 
 **Exit:** suite green *and you ran it* — paste the output (**superpowers:verification-before-completion**).
+Then go straight into stage 3 (its first step is the who-tests menu).
 Feature file updated with decisions, deviations, anything skipped.

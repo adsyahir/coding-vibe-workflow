@@ -1,6 +1,6 @@
 # vibe-workflow
 
-A staged feature workflow for Claude Code, with a human gate at every stage boundary.
+A staged feature workflow for Claude Code. Stages run on by themselves; it stops only at gates that need your decision (plan approval, who tests, docs, commit, push, deploy, ticket).
 
 ```
 1 PLAN → 2 IMPLEMENT → 3 E2E → 4 REVIEW → 5 DOCS → 6 COMMIT → 7 PUSH → 8 DEPLOY → 9 TICKET
