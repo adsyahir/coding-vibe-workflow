@@ -22,7 +22,7 @@ is followed silently, so leave it out rather than leaving it stale.
 ## Branches
 
 - **Default branch:**
-- **Protected (PR only, never pushed to directly):**
+- **Protected (never committed on; stage 7 asks PR or direct push):**
 - **Feature branch naming:**
 - **Branch these are cut from:**
 

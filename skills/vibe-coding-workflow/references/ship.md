@@ -15,12 +15,74 @@ Keep: only uncommitted review fixes remain; the committer commits those.
 
 ## Stage 7 — Push
 
-Push the **feature branch**, open a PR. **superpowers:finishing-a-development-branch** covers the
-integration decision. A direct push to a protected branch happens only if the human asks for it again
-after you have named it as a direct push — undoing one needs a force-push, which goes back to the
-human.
+Never push before asking. Two questions, in **one AskUserQuestion call**:
 
-**Diverged second target.** Before a PR into another target, measure:
+**1. How** — header "Push" · multiSelect: false
+- "Open a PR (Recommended)" · "Push <branch>, open a PR into each target; review and merge on the
+  host"
+- "Direct push" · "Fast-forward each target to <branch> and push it. No PR, no review step; undoing
+  it needs a force-push"
+
+**2. Which target branches** — header "Targets" · **multiSelect: true**.
+
+Before building the list, check what the project's remote actually has — never offer a branch from
+memory or the profile alone:
+
+```bash
+git fetch --prune origin
+git branch -r --sort=-committerdate          # what exists now
+```
+
+For each candidate `<t>`, read its state against `<branch>`:
+
+```bash
+git rev-list --left-right --count origin/<t>...<branch>   # "<t only> <branch only>"
+```
+
+| Result | State | Offer it? |
+|---|---|---|
+| `0 N` | behind by N — fast-forwards cleanly | yes |
+| `M N`, both > 0 | diverged — has M commits this branch lacks | yes, description says "diverged: M commits not in <branch>" |
+| `M 0` | already contains this work | no — report "already has it" |
+
+Candidates, in order:
+1. long-lived branches from the profile (default branch, protected list, "Branch these are cut
+   from") **that exist on the remote**. A profile branch missing on the remote: not offered; tell the
+   human the profile line is stale.
+2. other remote branches, newest first, minus `HEAD`, the current branch and short-lived ones
+   (`feat/`, `fix/`, `chore/` and the like)
+
+Up to 4 options, most likely first (the branch this one was cut from leads); label is the branch
+name, description its last commit date and its state from the table. A branch not listed: the human
+types it under "Other" — run the same existence and state check before using it. Nothing picked:
+ask again.
+
+Wait for both answers. No AskUserQuestion tool: ask the same in plain text. Picking "Direct push"
+with named targets is the explicit approval a direct push to a protected branch needs — for those
+targets, this push only.
+
+**Open a PR:** push the feature branch, open one PR per target (`gh pr create`, or the host's CLI).
+No CLI: give the human one compare URL per target. **superpowers:finishing-a-development-branch**
+covers the integration decision.
+
+**Direct push:** fetch once, then per target in the order picked, fast-forward only:
+
+```bash
+git fetch origin
+git checkout <target> && git pull --ff-only origin <target> \
+  && git merge --ff-only <branch> && git push origin <target>
+```
+
+A target shown as **diverged** will refuse the fast-forward — say so before starting, and offer a
+PR or rebase for it instead.
+
+`--ff-only` refuses on a target: it has commits the branch lacks. Stop there — targets already
+pushed stay pushed, the rest wait. Say which landed and which did not, then ask: rebase onto it,
+cherry-pick (see below), or a PR for the rest. Never force-push, never create a merge commit unasked.
+Return to `<branch>` when done. After a successful run, offer to delete the feature branch (local
+and remote); do not delete it unasked.
+
+**Diverged second target.** Before a PR or direct push into a second target, measure:
 
 ```bash
 git rev-list --left-right --count origin/<target>...origin/<source>
@@ -33,8 +95,8 @@ the cherry-pick is conflict-free.
 CI or build fails on the PR: hand the failing job's log to the **devops** role if staffed; fixes
 still go through a fix subagent and the human gate.
 
-**Exit:** branch pushed, PR open against every target, feature file Resolution section has real SHAs
-and PR numbers.
+**Exit:** every picked target has its PR open or is pushed directly; feature file Resolution section
+has real SHAs and PR numbers (or `direct push` and the pushed SHA).
 
 ## Stage 9 — Ticket (ask first, always)
 

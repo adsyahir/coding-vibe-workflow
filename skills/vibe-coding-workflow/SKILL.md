@@ -16,7 +16,7 @@ Nine stages, each with an owner and an exit condition, so no stage silently abso
 4 REVIEW     reviewer (+ security) → findings resolved      references/review.md
 5 DOCS       ask, then docs-writer → docs updated or skipped references/docs.md
 6 COMMIT     committer           → grouped commits approved  references/ship.md
-7 PUSH       you + human (devops on CI failure) → PR open    references/ship.md
+7 PUSH       ask: PR or direct push, pick targets → landed  references/ship.md
 8 DEPLOY     ask, devops runbook → deployed or skipped       references/deploy.md
 9 TICKET     ticket-writer       → ticket logged (ask first) references/ship.md
 ```
@@ -88,8 +88,9 @@ When the human asks "what's next": name the stage, then its next single action.
 
 ## Rules that hold across every stage
 
-- **Protected branches** (profile list, plus `main`/`master` always): never commit, never push.
-  Branch first; PR only. "Push to <protected>" means open the PR.
+- **Protected branches** (profile list, plus `main`/`master` always): never commit on them; work on a
+  branch. Landing on one happens only in stage 7, through its PR / direct-push menu. Outside that
+  menu, "push to <protected>" means open the PR.
 - **Scope is the human's to widen.** "Fix X only" survives review findings, tempting refactors and
   adjacent bugs. Park them under `Parked` in the feature file; do not fix them.
 - **Stay inside the feature's module** unless the human approves crossing out (shared table, another
