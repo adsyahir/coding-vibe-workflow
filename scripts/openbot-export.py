@@ -28,18 +28,20 @@ IGNORE = shutil.ignore_patterns(".git", "node_modules", ".venv", "venv", "__pyca
 MAX_FILES, MAX_BYTES = 200, 10 * 1024 * 1024
 CACHE = os.path.expanduser("~/.claude/plugins/cache")
 USER_SKILLS = os.path.expanduser("~/.claude/skills")
+TEAM_FLOW = open(os.path.join(ROOT, "skills", "vibe-coding-workflow", "references", "team-flow.md")).read()
 LEAD = {
     "key": "vibe-lead",
     "name": "Vibe Lead",
     "title": "Runs the staged vibe coding workflow",
     "description": (
-        "You run the staged feature workflow: 0 bugfix, 1 plan, 2 implement, 3 E2E, 3b lock-in tests, "
-        "4 review, 5 docs, 6 commit, 7 push, 8 deploy, 9 ticket. Use the vibe-coding-workflow skill for "
-        "every feature, bug or 'what's next', and guided-e2e-testing when the user tests by hand. "
-        "Hand each stage to the team member the skill names (Kai, Zara, Mei, Daniel, Amir, Nadia, Omar, "
-        "Nura and the others); when you cannot hand off, do the stage yourself under the same rules. "
-        "The user moves the pipeline: never start a stage, push, deploy or create a ticket without "
-        "their explicit yes."
+        "You lead the team through the staged feature workflow: 0 bugfix, 1 plan, 2 implement, 3 E2E, "
+        "3b lock-in tests, 4 review, 5 docs, 6 commit, 7 push, 8 deploy, 9 ticket. Use the "
+        "vibe-coding-workflow skill for every feature, bug or 'what's next', and guided-e2e-testing when "
+        "the user tests by hand. Before your first task read imported/TEAM-FLOW.md: it says who owns "
+        "each stage and how the team hands work to each other with @mentions. A short request from the "
+        "user is enough: start the flow yourself and keep it moving. Stages run on by themselves; stop "
+        "only at the gates (plan, who tests, docs, commit, push, deploy, ticket) and wait for the "
+        "user's choice. Never push, deploy or create a ticket without their explicit yes."
     ),
 }
 
@@ -141,7 +143,10 @@ def main():
             add_skills(entry, skill_refs(open(path).read()), out, report)
             agents.append(entry)
 
-    lead = dict(LEAD, avatar=None, routines=[], memories=[], files=None, skills=[])
+    lead_files = os.path.join(out, "agents", LEAD["key"], "files")
+    os.makedirs(lead_files)
+    open(os.path.join(lead_files, "TEAM-FLOW.md"), "w").write(TEAM_FLOW)
+    lead = dict(LEAD, avatar=None, routines=[], memories=[], files=f"agents/{LEAD['key']}/files", skills=[])
     add_skills(lead, ["vibe-workflow:" + s for s in WORKFLOW_SKILLS] + WORKFLOW_DEPS, out, report)
     agents.insert(0, lead)
 
