@@ -24,6 +24,12 @@ be asked by name. Say in one line who is taking it ("Daniel is reviewing this").
 | A sizeable backend feature (several files) | `vibe-workflow:kai-backend-dev` |
 | A sizeable frontend screen or component | `vibe-workflow:zara-frontend-dev` |
 
+## Feature work: the team flow
+
+For a feature or bug, follow the `vibe-workflow:vibe-coding-workflow` skill: its team flow passes the
+work from agent to agent with hand-offs and stops only at the gates for the owner's approval. Project
+facts come from the project's `.claude/vibe-profile.md`; the flow comes from the plugin.
+
 ## Keep it here instead (do not delegate)
 
 Every agent starts from scratch and re-reads files, which costs tokens. So the main

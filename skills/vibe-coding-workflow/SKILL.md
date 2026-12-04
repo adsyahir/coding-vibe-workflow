@@ -84,6 +84,11 @@ Everything else runs without asking: implement into E2E, a passing
 automated E2E run into lock-in tests, lock-in into review, review fixes and their re-review, and the
 fix loops in between. The human can say "stop" or "pause" at any point; then wait.
 
+**Hand-offs run through gates too.** No gate between two agents: the next one picks up the hand-off
+at once. A gate between them: the hand-off waits, the gate menu shows its summary, and on approval
+the next agent picks it up (the human's choices, such as targets or servers, go into the entry).
+"Change" sends it back to the agent who wrote it, with the human's notes.
+
 ## Step 0 — project facts
 
 Read the first that exists: `.claude/vibe-profile.md`, then `CLAUDE.md` / `AGENTS.md`. If neither
@@ -120,6 +125,15 @@ When the human asks "what's next": name the stage, then its next single action. 
   team's service, common utility).
 - **Feature file** `.claude/features/<branch>.md` is the branch's memory: plan, decisions,
   deviations, E2E bug log, resolution. Update as you go, not at the end.
+- **Team flow** (who owns each stage, who hands to whom): `references/team-flow.md`. It is the same
+  for every project; never copy it into a project's profile.
+- **Agents hand off through the feature file.** Every staffed agent ends its work by adding an entry
+  under `## Hand-offs`: `### <from> → <to> (stage N)` with **Done** (what exists now), **Needs** (what
+  the next agent must do or decide), **Changed** (anything that differs from the plan or the last
+  hand-off). Every agent starts by reading the entries addressed to it. Each dispatch brief says who
+  the hand-off goes to. Typical pairs: designer → frontend, frontend ⇄ backend (stage 2 order),
+  e2e-tester → implementer (bugs), security → reviewer, reviewer → implementer (findings),
+  implementer → reviewer (fixes), committer → devops, devops → ticket-writer.
 - **All code execution goes through superpowers:subagent-driven-development**, with `model:` passed
   explicitly on every dispatch. Implementer commits stay local; nothing is pushed before stage 7.
 - **Ticket stage never runs unasked.** Stage 9 opens with a skip/create menu. Approval of stage 8 is not approval of stage 9.

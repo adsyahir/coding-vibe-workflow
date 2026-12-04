@@ -13,6 +13,12 @@ file you pass as a path:
 
 Tag each task `backend` or `frontend` so stage 2 picks the implementer without re-deciding.
 
+Pick the build order for the feature and write it at the top of the plan:
+- `ui-first` — screens drive the data (forms, lists, dashboards, flows the human wants to see early).
+- `api-first` — logic drives it (money, calculations, imports, integrations; the UI is a thin form).
+- `backend-only` / `frontend-only` — one side has no task.
+Unsure: `ui-first` when a screen changes, else `api-first`.
+
 Write the plan so stage 2 runs cheap:
 - Tag each task `settled` or `draft`. `settled` — behaviour is fixed (money, permissions,
   calculations, a bugfix): TDD, test first; the SDD implementer prompt follows TDD when the task says
@@ -57,6 +63,16 @@ An omitted model inherits the session model (usually opus) and silently defeats 
 **Who implements.** Dispatch each task to the **backend-implementer** or **frontend-implementer**
 (by the task's tag) as `subagent_type`, with SDD's implementer brief as the prompt and the tier's
 model above. Unstaffed role: SDD's default implementer. Per-task reviewers stay SDD's.
+
+**Order and hand-offs** (the plan's build order; entries go under `## Hand-offs` in the feature file):
+- `ui-first`: frontend tasks first, on mock data. Hand-off frontend → backend lists each screen's
+  data and actions as endpoints (method, path, fields read, fields sent). Then backend tasks build
+  exactly that, with tests; hand-off backend → frontend lists what differs (renamed fields, extra
+  errors). Last, one frontend task swaps the mocks for the real API.
+- `api-first`: backend tasks first. Hand-off backend → frontend is the contract (endpoints, request,
+  response, error codes). Then frontend tasks build against it. A gap Zara finds goes back as a
+  hand-off frontend → backend and becomes one more backend task, then one frontend task.
+- At most one extra round trip each way; a third disagreement is a gate: ask the human.
 
 ### Token discipline
 

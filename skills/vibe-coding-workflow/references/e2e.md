@@ -47,8 +47,9 @@ the profile's dev-server and test commands. Brief it to:
 - never fix production code; never commit test code it wrote only to drive this run unless the plan
   asked for E2E tests
 
-Bugs found go to ONE fix subagent (stage 2 rules), then re-dispatch the e2e-tester for the failed
-steps only. If the tester cannot drive part of the flow (payment sandbox, email inbox, hardware),
+Bugs found go to ONE fix subagent (stage 2 rules): the tester's hand-off names the owner per bug
+(backend or frontend implementer), the fixer's hand-off back names what changed, then re-dispatch
+the e2e-tester for the failed steps only. If the tester cannot drive part of the flow (payment sandbox, email inbox, hardware),
 hand those steps to the human via Mode A.
 
 **Exit:** every step passes in the tester's report. Show the report in at most 5 lines and go on to

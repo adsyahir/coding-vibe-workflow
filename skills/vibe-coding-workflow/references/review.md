@@ -30,7 +30,9 @@ the plugin's base first): follow that — project agents do not inherit automati
 - any scope lock ("fix X only — do not report pre-existing issues in surrounding code")
 
 **Receiving findings:** **superpowers:receiving-code-review**. Verify each before implementing —
-reviewers are wrong sometimes. Fixes go to ONE `sonnet` fix subagent with the full findings list, not
-one per finding. Out-of-scope findings go under `Parked` in the feature file, not into the diff.
+reviewers are wrong sometimes. The security role hands off to the reviewer, so the reviewer's list
+already holds both. Fixes go to ONE `sonnet` fix subagent (the backend or frontend implementer the
+findings belong to) with the full findings list, not one per finding; its hand-off back to the
+reviewer lists each finding as fixed, disputed or parked, so the re-review checks only those. Out-of-scope findings go under `Parked` in the feature file, not into the diff.
 
 **Exit:** every finding fixed, disputed with reasoning, or explicitly deferred by the human.
