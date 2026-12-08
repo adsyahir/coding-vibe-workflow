@@ -3,9 +3,10 @@
 A reported bug gets a **diagnosis first**, no unit breakdown, then joins the pipeline at stage 2.
 For a hard bug, use **superpowers:systematic-debugging**.
 
-If the **reproducer** role is staffed, dispatch it first: reproduce against the real system, write a
-failing regression test if the stack allows, report to a file (exact request, status, body, log
-lines). It does not fix. You read the report and name the cause.
+If the **reproducer** role is staffed, dispatch it first: reproduce against the real system and
+report to a file (exact request, status, body, log lines, and the regression test case: input,
+action, expected result). It writes no code — no fix and no test. You read the report and name the
+cause; the implementer writes the regression test with the fix in stage 2.
 
 A screenshot of an error is a symptom. Reproduce against the real thing and read the actual status
 and body. HTTP API:

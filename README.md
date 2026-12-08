@@ -57,9 +57,9 @@ Installing the plugin installs the team — no agent setup on a new machine. Eac
 | `aina-business-analyst` | spec from a vague request | 1 |
 | `farid-technical-architect` | structure and trade-offs | 1 |
 | `lina-ui-ux-designer` | screens and flows | 1 |
-| `kai-backend-dev` | backend implementation | 2 |
+| `kai-backend-dev` | backend implementation and its test code (incl. lock-in, regression tests) | 2, 3b |
 | `zara-frontend-dev` | frontend implementation | 2 |
-| `mei-qa-tester` | reproduce bugs, E2E, lock-in tests | 0, 3, 3b |
+| `mei-qa-tester` | reproduce bugs, run E2E and test suites, design test cases (writes no code) | 0, 3, 3b |
 | `daniel-code-reviewer` | whole-branch review | 4 |
 | `amir-security` | security review on sensitive diffs | 4 |
 | `nadia-tech-writer` | docs | 5 |

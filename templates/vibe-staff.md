@@ -6,13 +6,13 @@ config dir (`~/.claude/`) only to put a different agent on a role. One line per 
 team member takes it. A project's `.claude/vibe-profile.md` `Staff` section
 overrides this file.
 
-- **reproducer:**             <!-- stage 0: reproduce the bug, failing test, no fix -->
+- **reproducer:**             <!-- stage 0: reproduce the bug, name the failing line; no code -->
 - **analyst:**                <!-- stage 1: vague request into a spec -->
 - **architect:**              <!-- stage 1: structure and trade-offs -->
 - **designer:**               <!-- stage 1: screens and flows -->
-- **backend-implementer:**    <!-- stage 2: server-side tasks -->
+- **backend-implementer:**    <!-- stage 2: server-side tasks and their tests · stage 3b: lock-in tests -->
 - **frontend-implementer:**   <!-- stage 2: UI tasks -->
-- **e2e-tester:**             <!-- stage 3: E2E steps or automated run · stage 3b: lock-in tests -->
+- **e2e-tester:**             <!-- stage 3: E2E steps or automated run · stage 3b: runs the tests; writes no code -->
 - **reviewer:**               <!-- stage 4: whole-branch review -->
 - **security:**               <!-- stage 4: when auth, money, secrets or user data change -->
 - **docs-writer:**            <!-- stage 5: README, guides, release notes, only when asked -->

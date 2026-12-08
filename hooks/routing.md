@@ -12,7 +12,8 @@ be asked by name. Say in one line who is taking it ("Daniel is reviewing this").
 | Make or edit a video, captions, music, render, phone version | `vibe-workflow:faiz-video-editor` |
 | Review a diff, branch or PR before commit/push | `vibe-workflow:daniel-code-reviewer` |
 | Security check, "is this safe", before a release | `vibe-workflow:amir-security` |
-| Write or run tests, reproduce a bug | `vibe-workflow:mei-qa-tester` |
+| Run tests, test the flow (E2E), reproduce a bug | `vibe-workflow:mei-qa-tester` |
+| Write or fix test code (unit, integration, DB, regression) | `vibe-workflow:kai-backend-dev` |
 | Deploy, CI, server, build failures, logs | `vibe-workflow:omar-devops` |
 | Write docs, README, release notes | `vibe-workflow:nadia-tech-writer` |
 | Status update, what is left, break work into tasks | `vibe-workflow:ravi-project-manager` |

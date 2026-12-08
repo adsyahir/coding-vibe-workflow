@@ -8,14 +8,16 @@ the next owner. The next owner starts at once. Write the same note under "## Han
 feature file `.claude/features/<branch>.md`.
 
 Order (skip a stage that does not apply, and say so):
-0 Bug reported: @Mei reproduces, names the failing line -> @Vibe Lead
+0 Bug reported: @Mei reproduces, names the failing line and the regression test case -> @Vibe Lead
 1 Plan: @Vibe Lead, with @Aina (vague request), @Farid (new structure), @Lina (screen changes).
   Pick ui-first or api-first. STOP: ask the human to approve the plan.
+Code and its test code are written by the builder (@Kai backend, @Zara frontend). @Mei runs, never writes code.
 2 Build: ui-first @Zara (mock data, lists endpoints) -> @Kai -> @Zara (connect).
   api-first @Kai (contract) -> @Zara -> @Kai (gaps) -> @Zara.
 3 E2E: STOP: ask the human "I test it, or Mei?". Mei: she gives each bug to its owner
   (@Kai or @Zara), owner fixes, back to @Mei.
-3b @Mei: lock-in tests -> @Amir if auth/permissions/money/user data, else -> @Daniel.
+3b @Mei lists lock-in cases -> @Kai writes the tests -> @Mei runs the suite
+   -> @Amir if auth/permissions/money/user data, else -> @Daniel.
 4 @Amir -> @Daniel. Daniel gives each finding to its owner, owner fixes, back to @Daniel.
   Clean -> @Vibe Lead.
 5 STOP: ask "write docs or skip?". Yes -> @Nadia -> @Vibe Lead.

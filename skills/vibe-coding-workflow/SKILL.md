@@ -12,7 +12,7 @@ Nine stages, each with an owner and an exit condition, so no stage silently abso
 1 PLAN       analyst / architect / designer → written plan  references/plan-implement.md
 2 IMPLEMENT  backend / frontend implementer (SDD) → green   references/plan-implement.md
 3 E2E        ask: human or e2e-tester → real flow verified  references/e2e.md
-3b LOCK-IN   e2e-tester          → tests for confirmed flow   references/e2e.md
+3b LOCK-IN   backend-implementer → tests for confirmed flow   references/e2e.md
 4 REVIEW     reviewer (+ security) → findings resolved      references/review.md
 5 DOCS       ask, then docs-writer → docs updated or skipped references/docs.md
 6 COMMIT     committer           → grouped commits approved  references/ship.md
@@ -36,13 +36,13 @@ pinned model, so the stage's model choice holds whoever fills the role.
 
 | Role | When | Model | Default (bundled) | Fallback |
 |---|---|---|---|---|
-| reproducer | stage 0 | sonnet | `mei-qa-tester` | this session |
+| reproducer | stage 0: reproduce, name the failing line; writes no code | sonnet | `mei-qa-tester` | this session |
 | analyst | stage 1, request vague | opus | `aina-business-analyst` | this session (brainstorming) |
 | architect | stage 1, new boundary / structure | opus | `farid-technical-architect` | this session |
 | designer | stage 1, a screen or flow changes | opus | `lina-ui-ux-designer` | this session |
-| backend-implementer | stage 2, server-side task | by task tier | `kai-backend-dev` | SDD's implementer |
+| backend-implementer | stage 2, server-side task, with its tests; stage 3b: lock-in and regression tests | by task tier | `kai-backend-dev` | SDD's implementer |
 | frontend-implementer | stage 2, UI task | by task tier | `zara-frontend-dev` | SDD's implementer |
-| e2e-tester | stage 3: automated run if the human picks it, else writes the steps; stage 3b: lock-in tests | sonnet | `mei-qa-tester` | this session (3b: a `sonnet` subagent) |
+| e2e-tester | stage 3: automated run if the human picks it, else writes the steps; stage 3b: runs the new tests. Never writes test code | sonnet | `mei-qa-tester` | this session |
 | reviewer | stage 4 | opus | `daniel-code-reviewer` | `code-reviewer` |
 | security | stage 4, diff touches auth, money, secrets or user data | opus | `amir-security` | skip — reviewer covers it |
 | docs-writer | stage 5, if the human says yes | sonnet | `nadia-tech-writer` | this session |
